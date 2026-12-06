@@ -1,30 +1,34 @@
 # Contributing to NoiseHunt
 
-Feedback, bug reports, documentation improvements and focused code contributions are welcome.
+NoiseHunt is currently independently developed and maintained by its creator.
 
-## Report a bug or propose a feature
+Community feedback is highly appreciated and helps shape the future direction of the project.
 
-Use [GitHub Issues](https://github.com/Vahe24/NoiseHunt/issues). Include the NoiseHunt version or commit, browser and OS, reproduction steps, expected and actual results. For feature requests, explain the SOC workflow and why the change is useful. Search existing issues first.
+## How You Can Help
 
-Use synthetic or sanitized examples only. Never attach actual corporate SIEM logs, credentials, tokens or confidential detection rules. Report security issues privately as described in [SECURITY.md](SECURITY.md).
+- Suggest new features and improvements.
+- Share ideas based on real SOC workflows.
+- Report bugs and unexpected behavior.
+- Provide feedback on usability and design.
+- Recommend additional SIEM integrations.
+- Suggest detection and alert optimization approaches.
 
-## Development workflow
+## Submit Feedback
 
-Fork and clone the repository. Use Node.js 24 and npm.
+Please use [GitHub Issues](https://github.com/Vahe24/NoiseHunt/issues) to share your suggestions or report bugs.
 
-```bash
-npm ci
-npm run dev
-```
+Always use synthetic or sanitized examples. Never include confidential information, credentials, or real corporate security logs.
 
-Create a focused branch. Preserve existing behavior unless a change is intentional and documented. Keep pure analytical logic separate from UI and add tests for changed behavior.
+Report security vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
 
-```bash
-npm test
-npm run lint
-npm run build
-```
+## Development Policy
 
-Run relevant manual fixture checks from [tests/README.md](tests/README.md). Performance CSVs can be generated locally with `node scripts/generate-performance.mjs`; do not commit the generated files. Do not commit private data, dependencies or build output.
+External code contributions and pull requests are not accepted at this stage.
 
-Open a pull request describing the change, tests performed, any limitations and screenshots using synthetic data where relevant. Contributions are intended to be licensed under the repository's AGPL-3.0 license; do not submit code you lack permission to contribute.
+All implementation, architectural decisions, and source code changes in the official repository are managed by the project maintainer.
+
+Community suggestions will be reviewed and considered for future releases. This contribution policy does not restrict the rights granted by the project's AGPL-3.0 license.
+
+Thank you for helping shape the future of NoiseHunt.
+
+**Cut the noise. Keep the signal.**
