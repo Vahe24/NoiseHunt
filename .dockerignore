@@ -1,0 +1,35 @@
+# Allow only files needed for the frontend build and runtime configuration.
+**
+!Dockerfile
+!.dockerignore
+!package.json
+!package-lock.json
+!index.html
+!vite.config.ts
+!tsconfig*.json
+!nginx.conf
+!src/
+!src/**
+!public/
+!public/**
+
+# Exclude secrets and local data even inside permitted directories.
+**/.env
+**/.env.*
+**/*.local
+**/*.key
+**/*.pem
+**/*.p12
+**/*.pfx
+**/*.jks
+**/*.keystore
+**/*.log
+**/*.db
+**/*.sqlite
+**/*.sqlite3
+**/qa-performance-*
+**/node_modules
+**/private-data
+**/imports
+**/exports
+**/backups
