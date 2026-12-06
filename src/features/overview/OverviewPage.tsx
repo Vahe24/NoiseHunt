@@ -94,6 +94,8 @@ export default function OverviewPage({
     alertVolume,
     severityDistribution,
     topRules,
+    filteredAlerts,
+    duplicates,
     originalAlertCount,
     filteredAlertCount,
   } = analytics
@@ -170,7 +172,12 @@ export default function OverviewPage({
         </div>
       </div>
 
-      <TopRulesTable data={topRules} />
+      <TopRulesTable
+        data={topRules}
+        filteredAlerts={filteredAlerts}
+        duplicateGroups={duplicates.groups}
+        key={JSON.stringify([activeDataset.metadata.id, timeRange, severity])}
+      />
     </div>
   )
 }

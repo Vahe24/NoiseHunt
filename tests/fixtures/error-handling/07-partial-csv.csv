@@ -1,0 +1,6 @@
+Last Time,Alert Name,Signature ID,Severity,Src IP,Dst IP,Username,Data Source
+2026-12-06T10:00:00Z,Failed Authentication,1001,Medium,192.0.2.10,10.250.0.20,demo.admin,Windows Security
+2026-12-06T10:00:10Z,Failed Authentication,1001,Medium,192.0.2.10,10.250.0.20,demo.admin,Windows Security
+not-a-timestamp,Failed Authentication,1001,Medium,192.0.2.10,10.250.0.20,demo.admin,Windows Security
+,Failed Authentication,1001,Medium,192.0.2.10,10.250.0.20,demo.admin,Windows Security
+2026-12-06T10:01:00Z,,,Medium,192.0.2.10,10.250.0.20,demo.admin,Windows Security

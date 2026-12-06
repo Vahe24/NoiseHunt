@@ -1,0 +1,2 @@
+[
+{"Last Time": "2026-12-06T10:00:00Z", "Alert Name": "Failed Authentication", "Signature ID": "1001", "Severity": "Medium", "Src IP": "192.0.2.10", "Dst IP": "10.250.0.20", "Username": "demo.admin", "Data Source": "Windows Security"},

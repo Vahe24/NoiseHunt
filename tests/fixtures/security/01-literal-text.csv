@@ -1,0 +1,5 @@
+Last Time,Alert Name,Signature ID,Severity,Src IP,Dst IP,Username,Data Source,Message
+2026-12-06T10:00:00Z,QA text inspection,QA-SEC-001,Medium,192.0.2.10,198.51.100.20,qa.user,Synthetic QA,"<svg onload=""document.documentElement.setAttribute('data-noisehunt-qa','executed')""></svg>"
+2026-12-06T10:00:01Z,QA text inspection,QA-SEC-001,Medium,192.0.2.10,198.51.100.20,qa.user,Synthetic QA,<b>QA markup must remain literal</b>
+2026-12-06T10:00:02Z,QA text inspection,QA-SEC-001,Medium,192.0.2.10,198.51.100.20,qa.user,Synthetic QA,"Quotes: ""double"", commas, & symbols
+second line"

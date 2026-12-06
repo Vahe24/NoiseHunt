@@ -1,0 +1,35 @@
+[
+  {
+    "Last Time": "2026-12-06T10:00:00Z",
+    "Alert Name": "QA text inspection",
+    "Signature ID": "QA-SEC-001",
+    "Severity": "Medium",
+    "Src IP": "192.0.2.10",
+    "Dst IP": "198.51.100.20",
+    "Username": "qa.user",
+    "Data Source": "Synthetic QA",
+    "Message": "<svg onload=\"document.documentElement.setAttribute('data-noisehunt-qa','executed')\"></svg>"
+  },
+  {
+    "Last Time": "2026-12-06T10:00:01Z",
+    "Alert Name": "QA text inspection",
+    "Signature ID": "QA-SEC-001",
+    "Severity": "Medium",
+    "Src IP": "192.0.2.10",
+    "Dst IP": "198.51.100.20",
+    "Username": "qa.user",
+    "Data Source": "Synthetic QA",
+    "Message": "<b>QA markup must remain literal</b>"
+  },
+  {
+    "Last Time": "2026-12-06T10:00:02Z",
+    "Alert Name": "QA text inspection",
+    "Signature ID": "QA-SEC-001",
+    "Severity": "Medium",
+    "Src IP": "192.0.2.10",
+    "Dst IP": "198.51.100.20",
+    "Username": "qa.user",
+    "Data Source": "Synthetic QA",
+    "Message": "Quotes: \"double\", commas, & symbols\nsecond line"
+  }
+]

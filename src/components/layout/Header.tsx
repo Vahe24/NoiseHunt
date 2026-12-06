@@ -10,6 +10,7 @@ import {
 } from 'lucide-react'
 
 import Dropdown from '../ui/Dropdown'
+import { useDatasetStore } from '../../store/datasetStore'
 
 interface HeaderProps {
   dataset: string
@@ -23,11 +24,6 @@ interface HeaderProps {
   onLoadDemo: () => void
   onImport: () => void
 }
-
-const datasetOptions = [
-  { label: 'Demo Dataset', value: 'demo' },
-  { label: 'No Dataset', value: 'none' },
-]
 
 const timeRangeOptions = [
   { label: 'Last 24 Hours', value: '24h' },
@@ -43,6 +39,7 @@ const severityOptions = [
   { label: 'Medium', value: 'Medium' },
   { label: 'Low', value: 'Low' },
   { label: 'Info', value: 'Info' },
+  { label: 'Unknown', value: 'Unknown' },
 ]
 
 export default function Header({
@@ -57,6 +54,28 @@ export default function Header({
   onLoadDemo,
   onImport,
 }: HeaderProps) {
+  const datasets = useDatasetStore((state) => state.datasets)
+
+  const demoDataset = datasets.find((item) => item.metadata.isDemo)
+
+  // App uses 'demo' and 'none' as special selection values.
+  // Imported datasets use their unique metadata IDs.
+  const datasetOptions = [
+    {
+      label: demoDataset
+        ? `Demo Dataset (${demoDataset.metadata.totalAlerts.toLocaleString('en-US')})`
+        : 'Demo Dataset',
+      value: 'demo',
+    },
+    ...datasets
+      .filter((item) => !item.metadata.isDemo)
+      .map((item) => ({
+        label: `${item.metadata.name} (${item.metadata.totalAlerts.toLocaleString('en-US')})`,
+        value: item.metadata.id,
+      })),
+    { label: 'No Dataset', value: 'none' },
+  ]
+
   return (
     <header className="space-y-4">
 

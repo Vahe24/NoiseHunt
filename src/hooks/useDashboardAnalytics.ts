@@ -1,5 +1,5 @@
 
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 
 import { useDatasetStore } from '../store/datasetStore'
 
@@ -41,6 +41,10 @@ export function useDashboardAnalytics(
     (state) => state.error,
   )
 
+  const [fallbackReferenceTime] = useState(
+    () => Date.now(),
+  )
+
   const activeDataset = useMemo(
     () =>
       datasets.find(
@@ -66,8 +70,8 @@ export function useDashboardAnalytics(
       }
     }
 
-    return Date.now()
-  }, [activeDataset])
+    return fallbackReferenceTime
+  }, [activeDataset, fallbackReferenceTime])
 
   const result = useMemo(() => {
     try {

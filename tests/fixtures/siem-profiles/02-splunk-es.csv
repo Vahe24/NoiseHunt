@@ -1,0 +1,13 @@
+_time,search_name,rule_id,severity,urgency,sourcetype,src_ip,dest_ip,user,event_id
+2026-12-06T10:01:00Z,Failed Authentication,1001,Medium,high,Windows Security,192.0.2.1,10.250.0.1,demo.user,demo-splunk-1
+2026-12-06T10:01:10Z,Failed Authentication,1001,Medium,high,Windows Security,192.0.2.1,10.250.0.1,demo.user,demo-splunk-2
+2026-12-06T10:01:20Z,Failed Authentication,1001,Medium,high,Windows Security,192.0.2.1,10.250.0.1,demo.user,demo-splunk-3
+2026-12-06T10:02:00Z,Malware Detection,1002,Critical,high,Trellix ENS,192.0.2.2,10.250.0.2,demo.user,demo-splunk-4
+2026-12-06T10:02:10Z,Malware Detection,1002,Critical,high,Trellix ENS,192.0.2.2,10.250.0.2,demo.user,demo-splunk-5
+2026-12-06T10:02:20Z,Malware Detection,1002,Critical,high,Trellix ENS,192.0.2.2,10.250.0.2,demo.user,demo-splunk-6
+2026-12-06T10:03:00Z,Suspicious PowerShell,1003,High,low,Windows Sysmon,192.0.2.3,10.250.0.3,demo.user,demo-splunk-7
+2026-12-06T10:03:10Z,Suspicious PowerShell,1003,High,low,Windows Sysmon,192.0.2.3,10.250.0.3,demo.user,demo-splunk-8
+2026-12-06T10:04:00Z,Unclassified Alert,1004,Unknown,high,Generic SIEM,192.0.2.4,10.250.0.4,demo.user,demo-splunk-9
+2026-12-06T10:04:10Z,Unclassified Alert,1004,Unknown,high,Generic SIEM,192.0.2.4,10.250.0.4,demo.user,demo-splunk-10
+2026-12-06T10:05:00Z,Firewall Denied Traffic,1005,Low,high,Check Point,192.0.2.5,10.250.0.5,demo.user,demo-splunk-11
+2026-12-06T10:06:00Z,Session Started,1006,Info,high,PAM Demo,192.0.2.6,10.250.0.6,demo.user,demo-splunk-12

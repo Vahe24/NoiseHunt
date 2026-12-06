@@ -1,3 +1,4 @@
+
 # Logs
 logs
 *.log
@@ -7,16 +8,18 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
+# Dependencies and build output
+node_modules/
+dist/
+dist-ssr/
 *.local
 
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
-.idea
+.idea/
 .DS_Store
+Thumbs.db
 *.suo
 *.ntvs*
 *.njsproj
@@ -29,14 +32,36 @@ dist-ssr
 !.env.example
 *.pem
 *.key
+*.p12
+*.pfx
+*.jks
+*.keystore
 
 # NoiseHunt - Private data
 /data/
 /imports/
 /exports/
 /private-data/
+/backups/
+
+# Local database files
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Performance testing datasets
+qa-performance-*.csv
+qa-performance-*.json
+qa-performance-*.ndjson
+/tests/performance/generated/
 
 # Testing and temporary files
 coverage/
 tmp/
 temp/
+*.tsbuildinfo
+
+# Local release archives
+/NoiseHunt-*.zip

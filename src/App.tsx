@@ -3,9 +3,12 @@ import LandingPage from './features/landing/LandingPage'
 import Sidebar from './components/layout/Sidebar'
 import Header from './components/layout/Header'
 import OverviewPage from './features/overview/OverviewPage'
+import DataImportPage from './features/data-import/DataImportPage'
 import { navigation } from './app/navigation'
 import type { PageId } from './app/navigation'
 import { useDatasetStore } from './store/datasetStore'
+import type { ValidatedImportResult } from './types/dataQuality'
+import { commitImportPreview } from './core/import/commitImport'
 
 function App() {
   const [launched, setLaunched] = useState(false)
@@ -78,6 +81,8 @@ function App() {
     }
 
     setActiveDataset(value)
+    setTimeRange('all')
+    setSeverity('all')
   }
 
   function handleLoadDemo() {
@@ -89,6 +94,14 @@ function App() {
 
   function handleImport() {
     setActivePage('data-import')
+  }
+
+  function handleImportDataset(result: ValidatedImportResult) {
+    commitImportPreview(result, useDatasetStore.getState())
+    // Show the complete imported dataset, including historical records.
+    setTimeRange('all')
+    setSeverity('all')
+    setActivePage('overview')
   }
 
   if (!launched) {
@@ -136,6 +149,7 @@ function App() {
 
             {activeDataset ? (
               <OverviewPage
+                key={activeDataset.metadata.id}
                 timeRange={timeRange}
                 severity={severity}
               />
@@ -167,13 +181,18 @@ function App() {
               </section>
             )}
           </div>
-        ) : (
+        ) : activePage !== 'data-import' ? (
           <section className="rounded-md border border-border bg-surface p-8">
             <p className="text-sm text-text-secondary">
               {pageTitle} module is under development.
             </p>
           </section>
-        )}
+        ) : null}
+
+        {/* Keep the import draft mounted when navigating between modules. */}
+        <div hidden={activePage !== 'data-import'}>
+          <DataImportPage onImportDataset={handleImportDataset} />
+        </div>
       </main>
     </div>
   )

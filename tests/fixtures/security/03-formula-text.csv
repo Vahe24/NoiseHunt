@@ -1,0 +1,5 @@
+Last Time,Alert Name,Signature ID,Severity,Src IP,Dst IP,Username,Data Source,Message
+2026-12-06T10:01:00Z,QA text inspection,QA-SEC-001,Medium,192.0.2.10,198.51.100.20,qa.user,Synthetic QA,=1+1
+2026-12-06T10:01:01Z,QA text inspection,QA-SEC-001,Medium,192.0.2.10,198.51.100.20,qa.user,Synthetic QA,+1+1
+2026-12-06T10:01:02Z,QA text inspection,QA-SEC-001,Medium,192.0.2.10,198.51.100.20,qa.user,Synthetic QA,-1+1
+2026-12-06T10:01:03Z,QA text inspection,QA-SEC-001,Medium,192.0.2.10,198.51.100.20,qa.user,Synthetic QA,"@SUM(1,1)"

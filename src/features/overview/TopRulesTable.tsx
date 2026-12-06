@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import {
   useReactTable,
   getCoreRowModel,
@@ -8,13 +8,16 @@ import {
 } from '@tanstack/react-table'
 import type { SortingState } from '@tanstack/react-table'
 import { ArrowUpDown, ArrowUp, ArrowDown } from 'lucide-react'
-import type { Severity } from '../../types/alert'
+import type { NormalizedAlert, Severity } from '../../types/alert'
+import RuleAlertsPanel from './RuleAlertsPanel'
 import type { DashboardAnalytics } from '../../core/analytics/dashboardAnalytics'
 
 type RuleSummary = DashboardAnalytics['topRules'][number]
 
 interface TopRulesTableProps {
   data: RuleSummary[]
+  filteredAlerts: NormalizedAlert[]
+  duplicateGroups: DashboardAnalytics['duplicates']['groups']
 }
 
 const severityStyles: Record<Severity, string> = {
@@ -122,11 +125,19 @@ const columns = [
 
 export default function TopRulesTable({
   data,
+  filteredAlerts,
+  duplicateGroups,
 }: TopRulesTableProps) {
   const [sorting, setSorting] = useState<SortingState>([
     { id: 'alerts', desc: true },
   ])
 
+  const panelId = useId()
+  const [selectedRuleId, setSelectedRuleId] = useState<string | null>(null)
+  const selectedRule = data.find((rule) => rule.id === selectedRuleId)
+
+  // TanStack Table v8 uses mutable table state; do not compiler-memoize this API.
+  // eslint-disable-next-line react-hooks/incompatible-library -- Known TanStack Table v8 compatibility limitation.
   const table = useReactTable({
     data,
     columns,
@@ -138,90 +149,114 @@ export default function TopRulesTable({
   })
 
   return (
-    <section className="min-w-0 overflow-hidden rounded-md border border-border bg-surface">
-      <div className="border-b border-border p-5">
-        <h2 className="text-base font-semibold">
-          Top Alert Rules
-        </h2>
+    <>
+      <section className="min-w-0 overflow-hidden rounded-md border border-border bg-surface">
+        <div className="border-b border-border p-5">
+          <h2 className="text-base font-semibold">
+            Top Alert Rules
+          </h2>
 
-        <p className="mt-1 text-xs text-text-secondary">
-          Identify rules generating the highest alert volume and potential duplicates
-        </p>
-      </div>
+          <p className="mt-1 text-xs text-text-secondary">
+            Identify rules generating the highest alert volume and potential duplicates. Select a rule name to inspect its alerts.
+          </p>
+        </div>
 
-      <div className="overflow-x-auto">
-        <table className="w-full text-left text-sm">
-          <thead className="bg-sidebar">
-            {table.getHeaderGroups().map((group) => (
-              <tr key={group.id}>
-                {group.headers.map((header) => (
-                  <th
-                    key={header.id}
-                    className="whitespace-nowrap px-5 py-3 text-xs font-medium text-text-secondary"
-                  >
-                    {header.isPlaceholder ? null : (
-                      <button
-                        type="button"
-                        onClick={header.column.getToggleSortingHandler()}
-                        className="flex items-center gap-2 hover:text-text-primary"
-                      >
-                        {flexRender(
-                          header.column.columnDef.header,
-                          header.getContext(),
-                        )}
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-sm">
+            <thead className="bg-sidebar">
+              {table.getHeaderGroups().map((group) => (
+                <tr key={group.id}>
+                  {group.headers.map((header) => (
+                    <th
+                      key={header.id}
+                      className="whitespace-nowrap px-5 py-3 text-xs font-medium text-text-secondary"
+                    >
+                      {header.isPlaceholder ? null : (
+                        <button
+                          type="button"
+                          onClick={header.column.getToggleSortingHandler()}
+                          className="flex items-center gap-2 hover:text-text-primary"
+                        >
+                          {flexRender(
+                            header.column.columnDef.header,
+                            header.getContext(),
+                          )}
 
-                        {header.column.getIsSorted() === 'asc' ? (
-                          <ArrowUp size={13} />
-                        ) : header.column.getIsSorted() === 'desc' ? (
-                          <ArrowDown size={13} />
-                        ) : (
-                          <ArrowUpDown size={13} />
-                        )}
-                      </button>
-                    )}
-                  </th>
-                ))}
-              </tr>
-            ))}
-          </thead>
+                          {header.column.getIsSorted() === 'asc' ? (
+                            <ArrowUp size={13} />
+                          ) : header.column.getIsSorted() === 'desc' ? (
+                            <ArrowDown size={13} />
+                          ) : (
+                            <ArrowUpDown size={13} />
+                          )}
+                        </button>
+                      )}
+                    </th>
+                  ))}
+                </tr>
+              ))}
+            </thead>
 
-          <tbody>
-            {table.getRowModel().rows.map((row) => (
-              <tr
-                key={row.id}
-                className="border-t border-border transition-colors hover:bg-surface-hover"
-              >
-                {row.getVisibleCells().map((cell) => (
-                  <td
-                    key={cell.id}
-                    className="whitespace-nowrap px-5 py-3"
-                  >
-                    {flexRender(
-                      cell.column.columnDef.cell,
-                      cell.getContext(),
-                    )}
-                  </td>
-                ))}
-              </tr>
-            ))}
-
-            {data.length === 0 && (
-              <tr>
-                <td
-                  colSpan={columns.length}
-                  className="p-8 text-center text-text-secondary"
+            <tbody>
+              {table.getRowModel().rows.map((row) => (
+                <tr
+                  key={row.id}
+                  className="border-t border-border transition-colors hover:bg-surface-hover"
                 >
-                  No alert rules available.
-                </td>
-              </tr>
-            )}
-          </tbody>
-        </table>
-      </div>
+                  {row.getVisibleCells().map((cell) => (
+                    <td
+                      key={cell.id}
+                      className="whitespace-nowrap px-5 py-3"
+                    >
+                      {cell.column.id === 'name' ? (
+                        <button
+                          type="button"
+                          aria-expanded={selectedRule?.id === row.original.id}
+                          aria-controls={selectedRule?.id === row.original.id ? panelId : undefined}
+                          onClick={() => setSelectedRuleId(selectedRule?.id === row.original.id
+                            ? null
+                            : row.original.id)}
+                          className="cursor-pointer text-left font-medium text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-primary"
+                        >
+                          {row.original.name}
+                        </button>
+                      ) : flexRender(
+                        cell.column.columnDef.cell,
+                        cell.getContext(),
+                      )}
+                    </td>
+                  ))}
+                </tr>
+              ))}
 
-      <div className="border-t border-border px-5 py-3 text-xs text-text-secondary">
-        Showing {table.getRowModel().rows.length} rules
-      </div>
-    </section>
+              {data.length === 0 && (
+                <tr>
+                  <td
+                    colSpan={columns.length}
+                    className="p-8 text-center text-text-secondary"
+                  >
+                    No alert rules available.
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+
+        <div className="border-t border-border px-5 py-3 text-xs text-text-secondary">
+          Showing {table.getRowModel().rows.length} rules
+        </div>
+      </section>
+      {selectedRule && (
+        <RuleAlertsPanel
+          key={selectedRule.id}
+          id={panelId}
+          rule={selectedRule}
+          filteredAlerts={filteredAlerts}
+          duplicateGroups={duplicateGroups}
+          onClose={() => setSelectedRuleId(null)}
+        />
+      )}
+    </>
   )
 }

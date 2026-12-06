@@ -1,0 +1,6 @@
+Last Time,Alert Name,Signature ID,Severity,Src IP,Dst IP,Username,Data Source
+2026-12-06T10:00:00Z,Failed Authentication,1001,Medium,192.0.2.10,10.250.0.20,demo.admin,Windows Security
+2026-12-06T10:00:10Z,Failed Authentication,1001,Medium,192.0.2.10,10.250.0.20,demo.admin,Windows Security
+2026-12-06T10:00:20Z,Failed Authentication,1001,Medium,192.0.2.10,10.250.0.20,demo.admin,Windows Security
+2026-12-06T10:01:00Z,Malware Detection,1002,Critical,192.0.2.25,10.250.0.30,demo.user,Trellix ENS
+2026-12-06T10:02:00Z,Firewall Denied Traffic,1003,Low,192.0.2.50,10.250.0.40,demo.user,Check Point
