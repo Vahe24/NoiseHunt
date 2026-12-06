@@ -1,0 +1,108 @@
+
+@import "tailwindcss";
+
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
+@import "@fontsource/ibm-plex-sans/700.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+
+/* NoiseHunt — Design Tokens */
+
+@theme inline {
+  --font-sans: "IBM Plex Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+
+  --color-background: var(--nh-background);
+  --color-sidebar: var(--nh-sidebar);
+  --color-surface: var(--nh-surface);
+  --color-surface-hover: var(--nh-surface-hover);
+  --color-border: var(--nh-border);
+
+  --color-primary: var(--nh-primary);
+  --color-primary-hover: var(--nh-primary-hover);
+
+  --color-text-primary: var(--nh-text-primary);
+  --color-text-secondary: var(--nh-text-secondary);
+
+  --color-critical: var(--nh-critical);
+  --color-high: var(--nh-high);
+  --color-medium: var(--nh-medium);
+  --color-low: var(--nh-low);
+  --color-info: var(--nh-info);
+  --color-success: var(--nh-success);
+}
+
+/* Dark Theme — Default */
+
+:root {
+  color-scheme: dark;
+
+  --nh-background: #101116;
+  --nh-sidebar: #14151b;
+  --nh-surface: #181a21;
+  --nh-surface-hover: #20222b;
+  --nh-border: #2b2d37;
+
+  --nh-primary: #8b5cf6;
+  --nh-primary-hover: #7c3aed;
+
+  --nh-text-primary: #e8e9ed;
+  --nh-text-secondary: #9ca3af;
+
+  --nh-critical: #ef4444;
+  --nh-high: #f97316;
+  --nh-medium: #eab308;
+  --nh-low: #3b82f6;
+  --nh-info: #6b7280;
+  --nh-success: #22c55e;
+
+  font-family: "IBM Plex Sans", sans-serif;
+  background: var(--nh-background);
+  color: var(--nh-text-primary);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Light Theme */
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --nh-background: #f4f5f8;
+  --nh-sidebar: #ffffff;
+  --nh-surface: #ffffff;
+  --nh-surface-hover: #eef0f5;
+  --nh-border: #dfe2e8;
+
+  --nh-primary: #7c3aed;
+  --nh-primary-hover: #6d28d9;
+
+  --nh-text-primary: #171923;
+  --nh-text-secondary: #647084;
+
+  --nh-critical: #dc2626;
+  --nh-high: #c2410c;
+  --nh-medium: #a16207;
+  --nh-low: #2563eb;
+  --nh-info: #6b7280;
+  --nh-success: #15803d;
+}
+
+/* Global Styles */
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button {
+  cursor: pointer;
+}
+
+#root {
+  min-height: 100vh;
+}
